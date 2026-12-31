@@ -1,0 +1,16 @@
+# Dataset: educational use only, do not publish
+car_dataset.csv
+dataset.zip
+
+# Trained models: only the files the application needs are committed
+models/*
+!models/models.joblib
+!models/metrics.json
+
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.env

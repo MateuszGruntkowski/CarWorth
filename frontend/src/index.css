@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4f0e6;
+  --color-sand: #e8e1d1;
+  --color-white: #fffdf8;
+  --color-ink: #0d1530;
+  --color-navy: #17224a;
+  --color-red: #e00a17;
+  --color-blue: #2346f5;
+  --color-muted: #555a6e;
+  --color-mist: #b6bedb;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+}
+
+:root { color-scheme: light; }
+body { background: var(--color-paper); color: var(--color-ink); font-size: 16px; }
+.wrap { margin-inline: auto; width: 100%; max-width: 80rem; padding-inline: 1.25rem; }
+.display { font-stretch: 125%; font-weight: 850; letter-spacing: -0.015em; line-height: 1; }
+.num { font-stretch: 112%; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1.05; }
+.h2 { font-stretch: 118%; font-weight: 800; font-size: 1.75rem; line-height: 1.1; }
+.on-ink { background: var(--color-ink); color: var(--color-paper); color-scheme: dark; }
+
+.field { display: flex; flex-direction: column; gap: 5px; font-size: 14px; font-weight: 600; min-width: 0; }
+.field select, .field input {
+  height: 46px; width: 100%; border: 0; border-bottom: 3px solid var(--color-ink);
+  background: var(--color-white); padding: 0 10px; font-size: 16px; font-weight: 500; color: var(--color-ink);
+}
+.on-ink .field select, .on-ink .field input { background: var(--color-navy); color: var(--color-paper); border-bottom-color: #3a4880; }
+.on-ink .field select:focus, .on-ink .field input:focus { border-bottom-color: var(--color-red); }
+.field select:disabled { opacity: 0.45; }
+.button { background: var(--color-red); color: #fff; font-stretch: 118%; font-weight: 800; padding: 0 28px; min-height: 52px; font-size: 18px; }
+.button:hover:not(:disabled) { background: #b90812; }
+.button:disabled { opacity: 0.55; }
+.button-line { border: 2px solid currentColor; padding: 0 16px; min-height: 42px; font-weight: 700; }
+.button-line:hover:not(:disabled) { background: var(--color-red); border-color: var(--color-red); color: #fff; }
+.button-line:disabled { opacity: 0.35; }
+
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; font-weight: 700; padding: 10px 9px; border-bottom: 3px solid var(--color-ink); white-space: nowrap; }
+.table td { padding: 12px 9px; border-bottom: 1px solid var(--color-sand); white-space: nowrap; }
+.table tbody tr:nth-child(even) { background: var(--color-white); }
+.table .right { text-align: right; }
+:focus-visible { outline: 3px solid var(--color-blue); outline-offset: 2px; }

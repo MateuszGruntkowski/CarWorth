@@ -1,0 +1,31 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      args:
+        SKLEARN_VERSION: ${SKLEARN_VERSION:-}
+    volumes:
+      - type: bind
+        source: ./car_dataset.csv
+        target: /app/car_dataset.csv
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./models:/app/models
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/options')"]
+      interval: 10s
+      timeout: 30s
+      retries: 3
+      # The first start trains the models
+      start_period: 30m
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
